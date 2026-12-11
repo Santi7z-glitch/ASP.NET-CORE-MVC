@@ -1,0 +1,36 @@
+@model List<EmployeesManagement.Models.Servico>
+@{
+    ViewData["Title"] = "Lista de Serviços";
+}
+<h1>Lista de Serviços</h1>
+<a asp-action="Create" class="btn btn-success mb-3">+ Novo Serviço</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Valor por Hora</th>
+            <th>Activo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var servico in Model)
+        {
+            <tr>
+                <td>@servico.Nome</td>
+                <td>@servico.ValorHora.ToString("C")</td>
+                <td>@servico.Activo</td>
+                <td>
+
+                    <a asp-action="Edit" asp-route-id="@servico.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+
+                    <a asp-action="Delete" asp-route-id="@servico.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
